@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.g3d.*;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
+import com.badlogic.gdx.math.Intersector;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.math.collision.BoundingBox;
 import com.badlogic.gdx.math.collision.Ray;
@@ -206,7 +207,11 @@ public class Keyboard3D extends ApplicationAdapter {
         Vector3 min = center.cpy().sub(hx, hy, hz);
         Vector3 max = center.cpy().add(hx, hy, hz);
         BoundingBox box = new BoundingBox(min, max);
-        return box.intersectRay(ray);
+        Vector3 intersection = new Vector3();
+        if (Intersector.intersectRayBounds(ray, box, intersection)) {
+            return ray.origin.dst(intersection);
+        }
+        return -1f;
     }
 
     private void animateKeys() {
