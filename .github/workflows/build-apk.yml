@@ -39,13 +39,18 @@ jobs:
             unzip -o -q natives.zip -d app/src/main/jniLibs/$ABI
             rm natives.zip
           done
-          find app/src/main/jniLibs -name "*.so" | head -20
+          find app/src/main/jniLibs -name "*.so"
+
+      - name: Clean Gradle cache
+        run: |
+          rm -rf ~/.gradle/caches
+          rm -rf ~/.gradle/wrapper
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
       - name: Build Debug APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --rerun-tasks
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
