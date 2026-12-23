@@ -41,11 +41,6 @@ jobs:
           done
           find app/src/main/jniLibs -name "*.so"
 
-      - name: Clean Gradle cache
-        run: |
-          rm -rf ~/.gradle/caches
-          rm -rf ~/.gradle/wrapper
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
